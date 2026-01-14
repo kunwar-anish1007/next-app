@@ -1,8 +1,17 @@
 import React from 'react'
-
-const Userspage = () => {
+interface User {
+    id: number;
+    name: string;
+}
+const Userspage = async() => {
+    const res =await fetch('http://jsonplaceholder.typicode.com/users')
+    const users: User[] = await res.json()
   return (
-    <div>Userspage</div>
+    <div>
+        {users.map(user => (
+            <div key={user.id}>{user.name}</div>
+        ))}
+    </div>
   )
 }
 
