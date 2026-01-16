@@ -1,18 +1,32 @@
-import React from 'react'
 interface User {
-    id: number;
-    name: string;
+  id: number
+  name: string
 }
-const Userspage = async() => {
-    const res =await fetch('http://jsonplaceholder.typicode.com/users')
-    const users: User[] = await res.json()
+
+const UsersPage = async () => {
+  const res = await fetch(
+    'https://jsonplaceholder.typicode.com/users',
+    {
+      cache: 'no-store'
+    }
+  )
+
+  if (!res.ok) {
+    throw new Error('Failed to fetch users')
+  }
+
+  const users: User[] = await res.json()
+
   return (
     <div>
-        {users.map(user => (
-            <div key={user.id}>{user.name}</div>
-        ))}
+      <h1>Users Page</h1>
+      <p>{new Date().toLocaleTimeString()}</p>
+
+      {users.map((user) => (
+        <div key={user.id}>{user.name}</div>
+      ))}
     </div>
   )
 }
 
-export default Userspage
+export default UsersPage
